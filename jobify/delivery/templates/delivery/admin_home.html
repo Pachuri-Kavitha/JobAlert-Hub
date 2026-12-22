@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobAlert Hub - Admin Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <p>JobAlert Hub / Administration</p>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main>
+
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+
+            <h1>Hiring Dashboard</h1>
+
+            <p>
+                Welcome, <strong>Admin</strong>! <br>
+                Manage hiring drives, job notifications and applicants.
+            </p>
+
+        </div>
+
+        <!-- Dashboard Actions -->
+        <div class="dashboard-actions">
+
+            <h2>Admin Actions</h2>
+
+            <div class="action-links">
+
+                <!-- Post Job -->
+                <div class="action-card">
+
+                    <h3>Post a New Job</h3>
+
+                    <p>
+                        Create and publish new job opportunities
+                        for candidates.
+                    </p>
+
+                    <a href="{% url 'open_add_job' %}">Post Job</a>
+
+                </div>
+
+                <!-- Show Jobs -->
+                <div class="action-card">
+
+                    <h3>Manage Jobs</h3>
+
+                    <p>
+                        View all posted jobs and manage
+                        existing job notifications.
+                    </p>
+
+                    <a href="{% url 'show_job' %}">
+                        Show All Jobs
+                    </a>
+
+                </div>
+
+                <!-- Candidate Applications -->
+                <div class="action-card">
+
+                    <h3>Candidate Applications</h3>
+
+                    <p>
+                        View and manage applications
+                        submitted by candidates.
+                    </p>
+
+                    <a href="{% url 'show_applications' %}">
+                        View Applications
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Logout -->
+        <div class="logout-section">
+
+            <form action="{% url 'signout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>JobAlert Hub | Administration Portal</p>
+    </footer>
+
+</body>
+
+</html>

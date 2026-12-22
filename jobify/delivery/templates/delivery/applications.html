@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application History | Jobify</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="nav-bar">
+        <div>
+            <h3>Application History</h3>
+            {% if is_admin_view %}
+                <small>Admin Portal - All Candidate Applications</small>
+            {% else %}
+                <small>Candidate: {{ username }}</small>
+            {% endif %}
+        </div>
+
+        <div class="nav-links">
+            {% if is_admin_view %}
+                <a href="{% url 'admin_home' %}" class="btn-nav">ADMIN DASHBOARD</a>
+                <a href="{% url 'show_job' %}" class="btn-nav">MANAGE JOBS</a>
+            {% else %}
+                <a href="{% url 'job_seeker_home' username %}" class="btn-nav">JOB LISTINGS</a>
+                <a href="{% url 'saved_jobs' username %}" class="btn-nav">SAVED JOBS</a>
+            {% endif %}
+            <form action="{% url 'signout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn-nav">LOG OUT</button>
+            </form>
+        </div>
+    </div>
+    <h2>
+        {% if is_admin_view %}
+            All Candidate Applications
+        {% else %}
+            My Application History
+        {% endif %}
+    </h2>
+    <table border="1">
+        <thead>
+            <tr>
+                {% if is_admin_view %}
+                    <th>Applicant</th>
+                {% endif %}
+                <th>Job Title & Company</th>
+                <th>Role & Location</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applied_jobs %}
+            <tr>
+                {% if is_admin_view %}
+                    <td>{{ app.applicant_name|default:app.customer.username }}</td>
+                {% endif %}
+                <td>
+                    {{ app.job.job_title }}<br>
+                    {{ app.job.company_name }}
+                </td>
+                <td>
+                    {{ app.job.job_role }}<br>
+                    {{ app.job.job_location }}
+                </td>
+                <td>{{ app.applied_at|date:"M d, Y, h:i A" }}</td>
+                <td>{{ app.status }}</td>
+                <td>
+                    {% if is_admin_view %}
+                    <a href="{% url 'show_application' app.id %}" class="btn">
+                        View Application
+                    </a>
+                    {% else %}
+                    <a href="{% url 'job_details' app.job.id username %}" class="btn">
+                        View Job
+                    </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="{% if is_admin_view %}6{% else %}5{% endif %}">
+                    {% if is_admin_view %}
+                        No applications received yet.
+                    {% else %}
+                        No applications submitted yet.
+                        <a href="{% url 'job_seeker_home' username %}">Browse Jobs</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if is_admin_view %}
+        <a href="{% url 'admin_home' %}" class="btn-nav">Back to Dashboard</a>
+    {% else %}
+        <a href="{% url 'job_seeker_home' username %}" class="btn-nav">Back to Job Listings</a>
+    {% endif %}
+</body>
+</html>

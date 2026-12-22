@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Update Job Notification | JobAlert Hub</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h2>JobAlert Hub</h2>
+        <p>Administration / Update Job Notification</p>
+    </div>
+
+    <div class="container">
+
+        <!-- Page Information -->
+        <div class="section">
+
+            <h2>Update Job Notification</h2>
+
+            <p>
+                Modify hiring criteria, deadlines, and descriptions for
+                <strong>{{ job.job_title }}</strong>.
+            </p>
+
+        </div>
+
+        <!-- Update Job Form -->
+        <div class="section">
+
+            <form action="{% url 'update_job' job.id %}" method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <!-- Job Title -->
+                    <div class="form-group">
+                        <label for="job_title">Job Title *</label>
+
+                        <input
+                            type="text"
+                            id="job_title"
+                            name="job_title"
+                            value="{{ job.job_title }}"
+                            required>
+                    </div>
+
+                    <!-- Company Name -->
+                    <div class="form-group">
+                        <label for="company_name">Company Name *</label>
+
+                        <input
+                            type="text"
+                            id="company_name"
+                            name="company_name"
+                            value="{{ job.company_name }}"
+                            required>
+                    </div>
+
+                    <!-- Job Role -->
+                    <div class="form-group">
+                        <label for="job_role">Job Role *</label>
+
+                        <input
+                            type="text"
+                            id="job_role"
+                            name="job_role"
+                            value="{{ job.job_role }}"
+                            required>
+                    </div>
+
+                    <!-- Employment Type -->
+                    <div class="form-group">
+                        <label for="employment_type">Employment Type *</label>
+
+                        <select
+                            id="employment_type"
+                            name="employment_type"
+                            required>
+
+                            <option value="Full-Time"
+                                {% if job.employment_type == 'Full-Time' %}selected{% endif %}>
+                                Full-Time
+                            </option>
+
+                            <option value="Part-Time"
+                                {% if job.employment_type == 'Part-Time' %}selected{% endif %}>
+                                Part-Time
+                            </option>
+
+                            <option value="Internship"
+                                {% if job.employment_type == 'Internship' %}selected{% endif %}>
+                                Internship
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="form-group">
+                        <label for="experience_required">Experience Required *</label>
+
+                        <input
+                            type="text"
+                            id="experience_required"
+                            name="experience_required"
+                            value="{{ job.experience_required }}"
+                            required>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group">
+                        <label for="job_location">Job Location *</label>
+
+                        <input
+                            type="text"
+                            id="job_location"
+                            name="job_location"
+                            value="{{ job.job_location }}"
+                            required>
+                    </div>
+
+                    <!-- Salary -->
+                    <div class="form-group">
+                        <label for="salary_package">Salary / Package *</label>
+
+                        <input
+                            type="text"
+                            id="salary_package"
+                            name="salary_package"
+                            value="{{ job.salary_package }}"
+                            required>
+                    </div>
+
+                    <!-- Openings -->
+                    <div class="form-group">
+                        <label for="number_of_openings">Number of Openings *</label>
+
+                        <input
+                            type="number"
+                            id="number_of_openings"
+                            name="number_of_openings"
+                            min="1"
+                            value="{{ job.number_of_openings }}"
+                            required>
+                    </div>
+
+                    <!-- Application Deadline -->
+                    <div class="form-group">
+                        <label for="application_deadline">Application Deadline</label>
+
+                        <input
+                            type="date"
+                            id="application_deadline"
+                            name="application_deadline"
+                            value="{{ job.application_deadline|date:'Y-m-d' }}">
+                    </div>
+
+                    <!-- Job Status -->
+                    <div class="form-group">
+                        <label for="job_status">Job Status *</label>
+
+                        <select
+                            id="job_status"
+                            name="job_status"
+                            required>
+
+                            <option value="Active"
+                                {% if job.job_status == 'Active' %}selected{% endif %}>
+                                Active
+                            </option>
+
+                            <option value="Closed"
+                                {% if job.job_status == 'Closed' %}selected{% endif %}>
+                                Closed
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <!-- Required Skills -->
+                    <div class="form-group-full">
+                        <label for="required_skills">Required Skills *</label>
+
+                        <input
+                            type="text"
+                            id="required_skills"
+                            name="required_skills"
+                            value="{{ job.required_skills }}"
+                            required>
+                    </div>
+
+                    <!-- Apply Link -->
+                    <div class="form-group-full">
+                        <label for="apply_link">Apply Link *</label>
+
+                        <input
+                            type="url"
+                            id="apply_link"
+                            name="apply_link"
+                            value="{{ job.apply_link }}"
+                            required>
+                    </div>
+
+                    <!-- Company Logo -->
+                    <div class="form-group-full">
+                        <label for="company_logo">Company Logo / Banner URL</label>
+
+                        <input
+                            type="url"
+                            id="company_logo"
+                            name="company_logo"
+                            value="{{ job.company_logo }}">
+                    </div>
+
+                    <!-- Job Description -->
+                    <div class="form-group-full">
+                        <label for="job_description">Job Description *</label>
+
+                        <textarea
+                            id="job_description"
+                            name="job_description"
+                            rows="5"
+                            required>{{ job.job_description }}</textarea>
+                    </div>
+
+                </div>
+
+                <!-- Save Button -->
+                <button type="submit" class="submit-btn">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+
+            <a href="{% url 'show_job' %}">
+                Back to Manage Jobs
+            </a>
+
+            <a href="{% url 'admin_home' %}">
+                Admin Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>JobAlert Hub | Administration Portal</p>
+    </div>
+
+</body>
+</html>

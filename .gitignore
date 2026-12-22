@@ -1,0 +1,10 @@
+myenv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3.*
+.env
+media/
+jobify/media/
+.pytest_cache/
