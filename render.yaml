@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: jobalert-hub-demo
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: python jobify/manage.py migrate --noinput && python -m streamlit run landingpage.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.3
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: .onrender.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: jobalert-hub-demo-db
+          property: connectionString
+      - key: DATABASE_SSL_REQUIRE
+        value: "true"
+
+databases:
+  - name: jobalert-hub-demo-db
+    databaseName: jobalert_hub
+    user: jobalert_hub
+    plan: free
+    region: oregon

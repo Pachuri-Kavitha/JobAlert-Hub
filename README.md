@@ -83,6 +83,18 @@ $env:DJANGO_DEBUG="True"
 
 Open `http://localhost:8501`.
 
+## Deploy a free demo on Render
+
+The root `render.yaml` defines a free Streamlit web service and free PostgreSQL
+database. In Render, create a **Blueprint** from this GitHub repository and
+approve the two resources. Render generates the Django secret key; database
+migrations run when the service starts.
+
+This is a demo configuration, not durable hosting: the free web service can
+sleep when idle, the free PostgreSQL database expires after 30 days, and
+uploaded resume files are not preserved across service restarts or deploys.
+Back up any data you need before the database expires.
+
 ## Testing
 
 ```powershell
